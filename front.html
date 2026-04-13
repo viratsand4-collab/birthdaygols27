@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Gokul!</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fbe8ff 0%, #ffe9d6 100%);
+      font-family: 'Comic Sans MS', 'Comic Neue', cursive, sans-serif;
+      color: #4b2c83;
+    }
+    .container {
+      text-align: center;
+      padding: 40px 24px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.88);
+      border-radius: 32px;
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      margin: 0 0 24px;
+      letter-spacing: 0.08em;
+      text-shadow: 1px 1px 10px rgba(175, 103, 255, 0.3);
+    }
+    .birthday-image {
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      border-radius: 24px;
+      border: 8px solid rgba(255,255,255,0.9);
+      box-shadow: 0 18px 50px rgba(91, 42, 161, 0.12);
+      margin-bottom: 28px;
+    }
+    .next-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #7e4bff 0%, #ff69b4 100%);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .next-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px rgba(132, 43, 255, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Happy Birthday Gokul!</h1>
+    <img class="birthday-image" src="images/main.jpg" alt="Happy Birthday Gokul!" />
+    <br>
+    <a class="next-button" href="back.html">Next</a>
+  </div>
+</body>
+</html>

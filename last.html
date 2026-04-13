@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 27!</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffe4fa, #f3f0ff 70%);
+      font-family: 'Comic Sans MS', 'Comic Neue', cursive, sans-serif;
+      color: #4b2167;
+    }
+    .page {
+      width: min(100%, 980px);
+      padding: 32px;
+      background: rgba(255,255,255,0.96);
+      border-radius: 32px;
+      box-shadow: 0 28px 70px rgba(75, 40, 130, 0.14);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      letter-spacing: 0.12em;
+      color: #5a1f79;
+    }
+    h1 span.heart {
+      display: inline-block;
+      margin-left: 0.5rem;
+      color: #ff4db8;
+      transform: translateY(2px);
+    }
+    .subtitle {
+      margin: 0 auto 28px;
+      max-width: 720px;
+      font-size: 1.05rem;
+      color: #693c8a;
+      line-height: 1.7;
+    }
+    .media-area {
+      position: relative;
+      min-height: 420px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide-image,
+    .slide-video {
+      max-width: 100%;
+      max-height: 520px;
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(120, 56, 182, 0.18);
+      border: 8px solid rgba(255,255,255,0.95);
+      background: #fff;
+    }
+    .slide-video {
+      width: 100%;
+      height: auto;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-button,
+    .page-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+    .nav-button {
+      background: linear-gradient(135deg, #8f3bff 0%, #ff72c4 100%);
+      color: white;
+    }
+    .nav-button:disabled {
+      opacity: 0.45;
+      cursor: default;
+      box-shadow: none;
+      transform: none;
+    }
+    .page-button {
+      background: white;
+      color: #6f3a96;
+      border: 2px solid #d6b4ff;
+    }
+    .nav-button:hover:not(:disabled),
+    .page-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 35px rgba(104, 45, 173, 0.18);
+    }
+    .status {
+      margin-top: 0;
+      color: #7747b2;
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>HAPPY 27! <span class="heart">💖</span></h1>
+    <p class="subtitle">Enjoy the special birthday sequence. Use the next arrow to move through each image, then watch the final birthday video.</p>
+    <div class="media-area" id="mediaArea">
+      <img class="slide-image" id="slideMedia" src="images/img4.jpg" alt="Birthday slide" />
+    </div>
+    <div class="controls">
+      <button class="nav-button" id="prevButton" disabled> Previous</button>
+      <button class="nav-button" id="nextButton">Next ?</button>
+    </div>
+    <p class="status" id="statusText">Slide 1 of 7</p>
+    <div class="controls">
+      <button class="page-button" id="backPage">Back</button>
+      <a class="page-button" href="front.html">Back to Home</a>
+    </div>
+  </div>
+  <script>
+    const slides = [
+      { type: 'image', src: 'images/img4.jpg' },
+      { type: 'image', src: 'images/img5.jpg' },
+      { type: 'image', src: 'images/img6.jpg' },
+      { type: 'image', src: 'images/img7.jpg' },
+      { type: 'image', src: 'images/img8.jpg' },
+      { type: 'image', src: 'images/img9.jpg' },
+      { type: 'video', src: 'videos/birthday.mp4' }
+    ];
+
+    const mediaArea = document.getElementById('mediaArea');
+    const statusText = document.getElementById('statusText');
+    const prevButton = document.getElementById('prevButton');
+    const nextButton = document.getElementById('nextButton');
+    const backPage = document.getElementById('backPage');
+
+    let currentIndex = 0;
+
+    function updateSlide() {
+      const slide = slides[currentIndex];
+      mediaArea.innerHTML = '';
+
+      if (slide.type === 'image') {
+        const img = document.createElement('img');
+        img.className = 'slide-image';
+        img.src = slide.src;
+        img.alt = `Slide ${currentIndex + 1}`;
+        mediaArea.appendChild(img);
+      } else if (slide.type === 'video') {
+        const video = document.createElement('video');
+        video.className = 'slide-video';
+        video.src = slide.src;
+        video.controls = true;
+        video.autoplay = true;
+        video.muted = false;
+        video.playsInline = true;
+        video.loop = true;
+        mediaArea.appendChild(video);
+      }
+
+      prevButton.disabled = currentIndex === 0;
+      nextButton.disabled = currentIndex === slides.length - 1;
+      statusText.textContent = `Slide ${currentIndex + 1} of ${slides.length}`;
+    }
+
+    prevButton.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        updateSlide();
+      }
+    });
+
+    nextButton.addEventListener('click', () => {
+      if (currentIndex < slides.length - 1) {
+        currentIndex += 1;
+        updateSlide();
+      }
+    });
+
+    backPage.addEventListener('click', () => {
+      if (history.length > 1) {
+        history.back();
+      } else {
+        location.href = 'back.html';
+      }
+    });
+
+    updateSlide();
+  </script>
+</body>
+</html>
